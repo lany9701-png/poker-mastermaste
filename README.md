@@ -1,312 +1,141 @@
-# 🎰 扑克大师 - Poker Master Server v2.0
+<div align='center'>
+    <img src=https://blogassets.oss-cn-shenzhen.aliyuncs.com/logo_hor.png>
+    </img>
+    <p>成都幼麟游戏有限公司出品</p>
+</div>
 
-完整的多人德州扑克游戏服务器，具有完善的游戏逻辑、数据验证和安全性保护。
 
-## ✨ 新增功能 (v2.0)
 
-- ✅ **完整的德州扑克规则** - 支持 Preflop, Flop, Turn, River 四个阶段
-- ✅ **手牌评估系统** - 自动评估和比较玩家手牌
-- ✅ **完整的数据验证** - 所有输入都经过验证
-- ✅ **安全的 CORS 配置** - 支持环境变量配置
-- ✅ **游戏状态管理** - 完善的游戏状态机
-- ✅ **实时游戏更新** - WebSocket 实时通信
-- ✅ **错误处理** - 完整的错误处理和反馈
-- ✅ **游戏历史记录** - 记录所有游戏动作
-- ✅ **日志系统** - 详细的操作日志
-- ✅ **玩家管理** - 支持最多8人游戏
+# >>>>Cocos Creator引擎官方合作直播教学案例<<<<< 
 
-## 🎮 游戏规则
+## 幼麟棋牌-四川麻将v1.0 开源版本  已支持数百个在线运营产品，可放心使用 
 
-### 手牌排名（从高到低）
-1. 同花顺 (Royal Flush) - 五张同花的顺子
-2. 四条 (Four of a Kind) - 四张相同点数的牌
-3. 满堂红 (Full House) - 三条加一对
-4. 同花 (Flush) - 五张同花牌
-5. 顺子 (Straight) - 五张连续点数的牌
-6. 三条 (Three of a Kind) - 三张相同点数的牌
-7. 两对 (Two Pair) - 两个不同的对子
-8. 一对 (One Pair) - 两张相同点数的牌
-9. 高牌 (High Card) - 没有任何组合
+## 幼麟棋牌社区官方QQ群：176294790 
 
-### 游戏阶段
-- **Preflop** - 玩家获得2张底牌
-- **Flop** - 显示3张公共牌
-- **Turn** - 显示第4张公共牌
-- **River** - 显示第5张公共牌
-- **Showdown** - 比较手牌确定赢家
+## 棋牌定制业务 联系方式 麒麟子 QQ:738337822 微信：18081177883 
 
-## 🚀 快速开始
+## 棋牌技术文章 麒麟子博客  https://qilinzi.blog.csdn.net/
 
-### 安装依赖
-```bash
-npm install
-```
 
-### 开发模式
-```bash
-npm run dev
-```
+### 如果要捐款表示支持的，1元表示心意即可，捐款是次要的，来群里帮忙热闹场子才是关键（仅码云支持捐款）
 
-### 生产模式
-```bash
-npm start
-```
 
-## 📡 API 端点
+Github与Gitee同步更新 
+--
+- GitHub地址: https://github.com/babykylin/babykylin_scmj 
+- GitEE地址: https://gitee.com/qilinzi/babykylin_scmj 
 
-### REST API
 
-#### 获取服务器状态
-```http
-GET /api/stats
-```
+Coocos官方直播教程
+---
+- [Cocos官方直播]幼麟棋牌-Cocos地方棋牌源码讲解 腾讯视频：https://v.qq.com/x/page/r03921a48jy.html  
+- [Cocos官方直播]幼麟棋牌-服务端、客户端网络通信 腾讯视频：https://v.qq.com/x/page/o0522mo58vj.html  
 
-响应:
-```json
-{
-  "status": "running",
-  "timestamp": "2026-06-27T10:30:00.000Z",
-  "activeGames": 5,
-  "activePlayers": 12,
-  "uptime": 3600,
-  "version": "2.0.0"
-}
-```
 
-#### 获取所有游戏
-```http
-GET /api/games
-```
+**开发环境**
+---
+- 服务器开发框架：NodeJs v6.x （**注:只能是v6.x版本 高版本有可能无法启动**)
 
-响应:
-```json
-{
-  "games": [
-    {
-      "roomId": "room_1234567890_abc123",
-      "round": 1,
-      "status": "flop",
-      "players": [{"id": "socket_id", "name": "Player1", "chips": 950, ...}],
-      "pot": 100,
-      "currentBet": 20,
-      "communityCards": [{"suit": "♠", "rank": "A"}, ...]
-    }
-  ],
-  "total": 1
-}
-```
+- 服务器部署平台：Windows、Mac OSX、Linux/Unix系列(如 Centos,Ubuntu等)
 
-#### 创建新游戏
-```http
-POST /api/games/create
-```
+- 客户端开发环境：Cocos Creator 2.0.6 (**注：只能是Cocos Creator 2.0.6 其它版本可能导致无法预估的问题**)
 
-响应:
-```json
-{
-  "roomId": "room_1234567890_abc123",
-  "message": "Game created successfully"
-}
-```
+- 客户端发布平台：iOS、Android、H5
 
-## 🎯 WebSocket 事件
+- 数据库环境：MySQL 5.1以上 (注：5.1以上就可以 使用utf8字符集）
 
-### 客户端发送事件
+- 代码编辑器: Visual Studio Code （**注：使用VS Code打开目录下的工作空间就行**)
 
-#### 加入游戏
-```javascript
-socket.emit('join_game', {
-  roomId: 'room_1234567890_abc123',
-  playerName: 'YourName'
-});
-```
 
-#### 下注
-```javascript
-socket.emit('make_bet', {
-  roomId: 'room_1234567890_abc123',
-  amount: 50
-});
-```
+**主要功能**  
+---
+- 登录  
+- 创建房间  
+- 加入房间  
+- 解散房间  
+- 战绩查看  
+- 牌局回放  
+- 文字聊天  
+- 快捷聊天  
+- 四川麻将 血战到底 房卡  
+- 四川麻将 血流成河 房卡  
 
-#### 弃牌
-```javascript
-socket.emit('fold', {
-  roomId: 'room_1234567890_abc123'
-});
-```
+**基础特性**
+---
+- 全屏幕适配 支持iPhoneX(目前最长的手机屏幕) 到 iPad(目前最高的移动设备屏幕）使用一套资源适配  
+- 断线重连  
+- 服务器分布式多进程部署  
 
-#### 过牌
-```javascript
-socket.emit('check', {
-  roomId: 'room_1234567890_abc123'
-});
-```
+**NodeJS v6.16下载链接**
+---
+- Windows 64位：https://nodejs.org/dist/latest-v6.x/node-v6.16.0-x64.msi  
+- Windows 32位：https://nodejs.org/dist/latest-v6.x/node-v6.16.0-x86.msi  
+- Mac：https://nodejs.org/dist/latest-v6.x/node-v6.16.0.pkg  
 
-#### 获取游戏状态
-```javascript
-socket.emit('get_game_status', {
-  roomId: 'room_1234567890_abc123'
-});
-```
+开源协议:<https://github.com/babykylin/babykylin_scmj/wiki/开源协议>
 
-### 服务器发送事件
+   
+![](https://images.gitee.com/uploads/images/2019/0418/000838_d6c4b9ca_1609936.png)
 
-#### 玩家加入
-```javascript
-// 所有玩家都会收到
-socket.on('player_joined', (data) => {
-  console.log(data.playerName + ' 加入了游戏');
-  console.log('当前玩家数: ' + data.playersInGame);
-});
-```
+幼麟游戏 让你的棋牌开发、运营更简单
+---
+提供成套的（App、H5、小游戏、后台管理、代理系统）棋牌游戏技术解决方案 
+====
 
-#### 游戏开始
-```javascript
-socket.on('game_started', (data) => {
-  console.log('游戏开始！');
-  console.log(data.gameStatus);
-});
-```
-
-#### 下注事件
-```javascript
-socket.on('bet_made', (data) => {
-  console.log(data.playerName + ' 下注 ' + data.amount);
-});
-```
-
-#### 弃牌事件
-```javascript
-socket.on('player_folded', (data) => {
-  console.log(data.playerName + ' 弃牌');
-});
-```
-
-#### 过牌事件
-```javascript
-socket.on('player_checked', (data) => {
-  console.log(data.playerName + ' 过牌');
-});
-```
-
-#### 玩家离开
-```javascript
-socket.on('player_left', (data) => {
-  console.log(data.playerName + ' 离开了游戏');
-});
-```
-
-#### 游戏状态更新
-```javascript
-socket.on('game_status_update', (data) => {
-  console.log(data.gameStatus);
-});
-```
-
-#### 错误事件
-```javascript
-socket.on('error', (data) => {
-  console.error('错误: ' + data.message);
-});
-```
-
-## 🔧 环境变量
-
-创建 `.env` 文件:
-
-```env
-NODE_ENV=production
-PORT=3000
-CORS_ORIGIN=http://localhost:3000,http://localhost:5173
-```
-
-## 🐳 Docker 部署
-
-### 构建镜像
-```bash
-docker build -t poker-master:2.0 .
-```
-
-### 运行容器
-```bash
-docker run -p 3000:3000 poker-master:2.0
-```
-
-## 📊 示例客户端代码
-
-```javascript
-const socket = io('http://localhost:3000');
-
-// 加入游戏
-socket.emit('join_game', {
-  roomId: 'room_123',
-  playerName: 'Alice'
-});
-
-// 监听游戏开始
-socket.on('game_started', (data) => {
-  console.log('游戏开始！我的手牌: ', data.gameStatus.myHand);
-});
-
-// 监听轮到你下注
-socket.on('game_status_update', (data) => {
-  if (data.gameStatus.isMyTurn) {
-    console.log('轮到你了！当前底注: ' + data.gameStatus.currentBet);
-    // 下注或弃牌
-    socket.emit('make_bet', {
-      roomId: 'room_123',
-      amount: 50
-    });
-  }
-});
-
-// 监听游戏结束
-socket.on('player_left', (data) => {
-  console.log('游戏记录:', data.gameStatus.gameHistory);
-});
-```
-
-## 🔒 安全性改进
-
-- ✅ 输入验证 - 所有用户输入都进行验证
-- ✅ CORS 安全配置 - 支持环境变量配置可信来源
-- ✅ 错误处理 - 完善的异常捕获机制
-- ✅ 日志记录 - 所有操作都有日志记录
-- ✅ 玩家验证 - 确保操作权限
-- ✅ 数据一致性 - 防止并发问题
-
-## 🛠 故障排除
-
-### 连接失败
-- 检查服务器是否运行: `npm start`
-- 检查端口是否正确: `http://localhost:3000`
-- 检查防火墙设置
-
-### 游戏无法开始
-- 确保至少有2个玩家加入
-- 检查玩家状态和筹码
-- 查看服务器日志
-
-### 下注失败
-- 检查筹码是否足够
-- 确认是否轮到你
-- 检查下注金额是否有效
-
-## 📝 License
-
-MIT License - 详见 LICENSE 文件
-
-## 👨‍💻 开发者
-
-**lany9701** - 项目维护者
-
-## 🤝 贡献
-
-欢迎提交 Issue 和 Pull Request！
-
+简介
 ---
 
-**版本**: 2.0.0  
-**最后更新**: 2026-06-27  
-**状态**: ✅ 生产就绪
+  **幼麟棋牌**技术平台是成都幼麟科技有限公司(http://babykylin.com) 开发的一个用于精品棋牌游戏开发的技术框架。
+我们设计的目标是，让棋牌游戏开发更加简单，将一些共用、基础的部分提炼为框架。让开发人员可以专注于棋牌游戏内容本身的开发，节约
+更多的时间，去丰富内容，增强画面效果，优化功能细节，提升用户体验。
+幼麟游戏技术团队 自2009年开始便进入游戏行业，经历过众多端游，手游，页游项目的开发。拥有成熟而完整的游戏行业经验与解决方案。
+
+幼麟棋牌技术平台包含了完整的**服务器、客户端、运维工具等一系列棋牌相关的技术需要，是一个完整的棋牌游戏平台**。此平台设计的初衷，
+是为了提供一个稳定，快速，方便的开发平台。
+
+幼麟棋牌游戏平台完整特性简介（注：基于幼麟棋牌5.0版本)
+---
+- 游戏内热更新  
+ 若每一次的版本更新，都需要用户重新下载客户端。带来的将会是极大的用户流失率。主流的解决办法就是在游戏启动的时候，从服务器热更新新版本的游戏内容，然后将新版本内容下载到本地，再自动重启游戏。形成无缝的更新体验。幼麟棋牌作为一个紧跟前沿的技术平台，自然少不了这个不可忽视的特性。
+  
+- 大厅+子游戏模式  
+ 不同玩法的子游戏（如麻将，斗地主，跑得快等）是一个棋牌平台不可或缺的内容，单一的玩法无法满足广大玩家的娱乐要求。幼麟棋牌在设计之初就考虑到了这个问题，并提供了完善的解决方案。
+  
+- iOS+Android+H5三端互通  
+ 日新月异的前端硬件变革，也引领着软件平台的变迁。随着H5的兴起，仅支持原生的iOS,Android已经无法满足玩家的要求。幼麟棋牌从架构之初，就进行了严格的技术选型，实现了iOS,Android,H5三端互通技术，处于不同平台的玩家，可以在同一个游戏中交互，畅玩。
+    
+- 多引擎版本共存（**5.0新特性**）  
+   各个子游戏可以使用不同的引擎版本，甚至是不同的引擎来开发。当某一个子游戏需要升级引擎时，不需要升级所有的子游戏
+ 
+- 原生功能扩展库(**5.0新特性**)  
+   手机存储空间管理、热更新、语音聊天、微信登录、微信分享、截图分享、GPS定位、权限检查、第三方支付、剪贴板监测等 原生功能均由UKNativeSDK（幼麟原生SDK）统一提供，不会再因为引擎版本更新和切换而出问题
+ 
+- 子游戏按需更新（**5.0新特性**)  
+   初始APP安装包可以只存放最核心的玩法，其余玩法可以在用户需要的时候才下载。
+ 
+- 子游戏独立开发（**5.0新特性**)   
+   子游戏采用独立的项目开发方式。确保每一个子游戏的开发，更新，不会影响其他游戏。 同时，已经开发好的游戏，只需要做一定的适配便可以集成到一起。
+- 剪贴板识别(**5.0新特性**)
+   进入房间后，会自动将房间信息复制到剪贴板。 玩家在聊天窗口中长按，即可粘贴并发送。 其余玩家，可长按复制到自己的剪贴板。 再次回到App，会自动提示是否要进入房间。
+ 
+- 服务器动态扩容  
+ 单一的服务器架构面对日益增涨的玩法，终将无法满足需求。幼麟棋牌一开始的设计就处理了这个问题，可以通过动态增加服务器资源和游戏进程来提升负载能力。
+  
+- 自建语音聊天系统  
+ 幼麟游戏自主研发语音聊天系统，即轻便又实用。同时避免了额外的语音SDK费用。
+
+<div align='center'>
+    <p>幼麟棋牌5.0 案例截图</p>
+    <img src=https://blogassets.oss-cn-shenzhen.aliyuncs.com/mlpcj1.jpg>
+    <img src=https://blogassets.oss-cn-shenzhen.aliyuncs.com/mlpcj2.jpg>
+    <img src=https://blogassets.oss-cn-shenzhen.aliyuncs.com/mlpcj3.jpg>
+    <img src=https://blogassets.oss-cn-shenzhen.aliyuncs.com/mlpcj4.jpg>
+    <img src=https://blogassets.oss-cn-shenzhen.aliyuncs.com/mlpcj5.jpg>
+    <img src=https://blogassets.oss-cn-shenzhen.aliyuncs.com/mlpcj6.jpg>
+    <img src=https://blogassets.oss-cn-shenzhen.aliyuncs.com/mlpcj7.jpg>
+    </img>
+</div>
+
+ 
+ ----
+ 成都幼麟科技有限公司 联系方式 麒麟子 QQ:738337822 微信：18081177883
